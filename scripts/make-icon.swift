@@ -1,5 +1,5 @@
 // Renders the app icon and every size the asset catalog needs.
-// Usage: swift scripts/make-icon.swift App/Squeeze/Assets.xcassets/AppIcon.appiconset
+// Usage: swift scripts/make-icon.swift App/Kompr/Assets.xcassets/AppIcon.appiconset
 import AppKit
 
 let outputDirectory = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first ?? ".")

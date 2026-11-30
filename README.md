@@ -1,10 +1,10 @@
 <div align="center">
 
-# Squeeze
+# Kompr
 
 **Native video compression for macOS. Turn heavy `.mov` files into small, high-quality `.mp4` files, using only Apple's own frameworks.**
 
-[![CI](https://github.com/joaopldantas/squeeze/actions/workflows/ci.yml/badge.svg)](https://github.com/joaopldantas/squeeze/actions/workflows/ci.yml)
+[![CI](https://github.com/joaopldantas/kompr/actions/workflows/ci.yml/badge.svg)](https://github.com/joaopldantas/kompr/actions/workflows/ci.yml)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-native-34C759)
@@ -25,9 +25,9 @@
 
 ---
 
-Screen recordings and iPhone videos are huge: a five-minute screen capture can easily take up a gigabyte. Squeeze re-encodes them with the media engine in Apple Silicon. It picks a bitrate that fits the content, so a static screen recording gets far fewer bits than handheld camera footage. It keeps what matters: orientation, capture date, location and HDR.
+Screen recordings and iPhone videos are huge: a five-minute screen capture can easily take up a gigabyte. Kompr re-encodes them with the media engine in Apple Silicon. It picks a bitrate that fits the content, so a static screen recording gets far fewer bits than handheld camera footage. It keeps what matters: orientation, capture date, location and HDR.
 
-It ships as a **native macOS app**, a **command-line tool** (`squeeze`) and a **Swift package** (`SqueezeCore`). All three share the same engine.
+It ships as a **native macOS app**, a **command-line tool** (`kompr`) and a **Swift package** (`KomprCore`). All three share the same engine.
 
 <!-- Add a screenshot and a demo GIF of the app here. -->
 
@@ -36,14 +36,14 @@ It ships as a **native macOS app**, a **command-line tool** (`squeeze`) and a **
 - **A native Mac app:**
   - **Menu bar icon:** drag a video towards the top of the screen and a small drop zone slides out under the icon; drop it there and it compresses right away with the current preset. The icon turns into a progress ring while it works; click it for a drop zone, the latest files and a quick preset picker.
   - **Hands-free screen recordings:** turn it on and every new screen recording is compressed as soon as macOS saves it, in whatever folder the Screenshot app uses. Recordings are recognised by the tag macOS writes on the file, so other videos in that folder are left alone.
-  - **Menu bar-only mode:** hide the Dock icon and Squeeze starts with no window, living only in the menu bar. It can also open at login.
-  - **Other ways in:** drop videos (or folders) on the window or the Dock icon, use Finder's *Open With*, or right-click in Finder and pick *Services → Comprimir com Squeeze*.
+  - **Menu bar-only mode:** hide the Dock icon and Kompr starts with no window, living only in the menu bar. It can also open at login.
+  - **Other ways in:** drop videos (or folders) on the window or the Dock icon, use Finder's *Open With*, or right-click in Finder and pick *Services → Comprimir com Kompr*.
   - **Before you convert:** every file shows a thumbnail, its resolution, duration and codec, and the estimated size and saving. The estimates update live as you change settings.
   - **Batch:** files convert one or two at a time. Each file can be cancelled on its own, and a notification sums up the batch when it ends.
   - **Optional cleanup:** move each original to the Trash once its smaller copy is written. It's off by default, never runs when the output came out bigger, and the Trash means nothing is lost for good.
 - **HEVC or H.264 in MP4:** HEVC (H.265) is the default and makes the smallest files. H.264 is there for maximum compatibility (WhatsApp, older browsers, Windows).
 - **Content-aware bitrate:** the bitrate scales with resolution and frame rate. Sampled frames are compared to detect screen recordings, which get a lower bitrate. The bitrate never goes above 80% of the source's, so a re-encode doesn't come out bigger than the original.
-- **Target size:** ask for "25 MB" and Squeeze works out the bitrate from the duration, after setting aside the audio and the container overhead. If the budget is too small for the resolution, it scales the video down instead of letting it turn into blocks.
+- **Target size:** ask for "25 MB" and Kompr works out the bitrate from the duration, after setting aside the audio and the container overhead. If the budget is too small for the resolution, it scales the video down instead of letting it turn into blocks.
 - **Passthrough remux:** change only the container (`.mov` → `.mp4`) in under a second, without re-encoding.
 - **Preserves what matters:**
   - **Rotation:** kept as track metadata. No pixels are rotated.
@@ -75,11 +75,11 @@ It ships as a **native macOS app**, a **command-line tool** (`squeeze`) and a **
 The Xcode project is generated from [`App/project.yml`](App/project.yml) with [XcodeGen](https://github.com/yonaskolb/XcodeGen), so no `.pbxproj` lives in git:
 
 ```bash
-git clone https://github.com/joaopldantas/squeeze.git
-cd squeeze
+git clone https://github.com/joaopldantas/kompr.git
+cd kompr
 brew install xcodegen
 xcodegen generate --spec App/project.yml
-open App/Squeeze.xcodeproj   # then ⌘R
+open App/Kompr.xcodeproj   # then ⌘R
 ```
 
 1. Drop videos on the window, or add them with ⌘O. To skip the window entirely, drag them towards the menu bar icon and drop them on the zone that opens.
@@ -88,32 +88,32 @@ open App/Squeeze.xcodeproj   # then ⌘R
 
 The gear in the menu bar panel holds the automation switches: compress new screen recordings automatically, move originals to the Trash, show the Dock icon, and open at login.
 
-The Finder service (*Services → Comprimir com Squeeze*) appears once the app has run from `/Applications`; during development, run `/System/Library/CoreServices/pbs -update` to register it. The app's interface is in Portuguese.
+The Finder service (*Services → Comprimir com Kompr*) appears once the app has run from `/Applications`; during development, run `/System/Library/CoreServices/pbs -update` to register it. The app's interface is in Portuguese.
 
 ### Command-line tool
 
 ```bash
-git clone https://github.com/joaopldantas/squeeze.git
-cd squeeze
+git clone https://github.com/joaopldantas/kompr.git
+cd kompr
 swift build -c release
-cp .build/release/squeeze /usr/local/bin/   # optional
+cp .build/release/kompr /usr/local/bin/   # optional
 ```
 
 ```bash
 # Balanced preset (HEVC): the output goes next to the original
-squeeze recording.mov
+kompr recording.mov
 
 # Several files, H.264 720p for sharing, into a fixed folder
-squeeze *.mov --preset web720 -o ~/Desktop/Shared
+kompr *.mov --preset web720 -o ~/Desktop/Shared
 
 # Hit a file size (in MB)
-squeeze trip.mov --target-size 25
+kompr trip.mov --target-size 25
 
 # Only change the container, no re-encode
-squeeze clip.mov --preset original
+kompr clip.mov --preset original
 
 # Preview the plan and estimated size without converting
-squeeze clip.mov --dry-run
+kompr clip.mov --dry-run
 ```
 
 Example output (the CLI messages are in Portuguese):
@@ -149,14 +149,14 @@ Exit codes: `0` success, `1` at least one file failed, `130` cancelled with Ctrl
 
 ### Swift package
 
-Add `SqueezeCore` to your `Package.swift`:
+Add `KomprCore` to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/joaopldantas/squeeze.git", branch: "main")
+.package(url: "https://github.com/joaopldantas/kompr.git", branch: "main")
 ```
 
 ```swift
-import SqueezeCore
+import KomprCore
 
 let compressor = VideoCompressor()
 let request = ConversionRequest(source: url, preset: .balanced, output: .besideOriginal)
@@ -172,7 +172,7 @@ let result = try await compressor.compress(request, preview: preview) { progress
 print(result.outputURL, result.comparison.savedFraction, result.warnings)
 ```
 
-Every failure is thrown as a typed `SqueezeError` with a user-facing description, for example `.drmProtected`, `.diskFull`, `.unreadableFile` or `.targetSizeTooSmall(minimumBytes:)`.
+Every failure is thrown as a typed `KomprError` with a user-facing description, for example `.drmProtected`, `.diskFull`, `.unreadableFile` or `.targetSizeTooSmall(minimumBytes:)`.
 
 ## Presets
 
@@ -233,7 +233,7 @@ flowchart TD
 | HDR, Dolby Vision, Apple metadata | First-class (HLG, PQ, `preferredTransform`, QuickTime metadata) | Possible, but needs careful flags |
 | Formats | Apple's set (H.264, HEVC, ProRes, AAC…) | Practically everything |
 
-Squeeze's inputs are Apple's own formats: iPhone videos and macOS screen recordings. For those, the platform encoder is the fastest and best-integrated option. `AVAssetReader`/`AVAssetWriter` were chosen over `AVAssetExportSession` because export presets don't expose bitrate, resolution or frame-rate control, and that control is the whole point of the app.
+Kompr's inputs are Apple's own formats: iPhone videos and macOS screen recordings. For those, the platform encoder is the fastest and best-integrated option. `AVAssetReader`/`AVAssetWriter` were chosen over `AVAssetExportSession` because export presets don't expose bitrate, resolution or frame-rate control, and that control is the whole point of the app.
 
 ### HEVC vs H.264
 
@@ -241,7 +241,7 @@ HEVC reaches the same perceived quality at roughly **30–40% fewer bits**, so i
 
 ### Re-encode vs passthrough
 
-Re-encoding is what makes files smaller, but every re-encode loses some quality. When you only need the format (an editor or uploader that rejects `.mov`), **passthrough** copies the compressed samples into an MP4 container as-is. It is lossless, keeps Dolby Vision and takes a fraction of a second. The output is about the same size as the input (+0.4% container overhead in the benchmark below), so Squeeze doesn't raise the "file got bigger" warning for it. Codecs that MP4 doesn't allow, such as ProRes, can't be remuxed, and Squeeze says so instead of producing a broken file.
+Re-encoding is what makes files smaller, but every re-encode loses some quality. When you only need the format (an editor or uploader that rejects `.mov`), **passthrough** copies the compressed samples into an MP4 container as-is. It is lossless, keeps Dolby Vision and takes a fraction of a second. The output is about the same size as the input (+0.4% container overhead in the benchmark below), so Kompr doesn't raise the "file got bigger" warning for it. Codecs that MP4 doesn't allow, such as ProRes, can't be remuxed, and Kompr says so instead of producing a broken file.
 
 ### Swift Concurrency, carefully
 
@@ -249,7 +249,7 @@ The package builds in **Swift 6 language mode** with strict concurrency checking
 
 ### A package-first app
 
-The Xcode target is a thin shell: an `@main` struct, an app delegate for Finder integration, and the icon. Everything else lives in the `SqueezeUI` module of the Swift package, which keeps the logic buildable and testable with plain `swift test` and runs it in CI without Xcode. The services (compressor, thumbnails, settings storage) sit behind protocols, so the view-model tests use deterministic fakes instead of real encodes.
+The Xcode target is a thin shell: an `@main` struct, an app delegate for Finder integration, and the icon. Everything else lives in the `KomprUI` module of the Swift package, which keeps the logic buildable and testable with plain `swift test` and runs it in CI without Xcode. The services (compressor, thumbnails, settings storage) sit behind protocols, so the view-model tests use deterministic fakes instead of real encodes.
 
 The batch runs on a small pool of worker tasks. Each worker takes the next queued file and marks it as converting before it suspends for the first time, all on the main actor. That makes "claim" atomic without locks: two workers can never pick the same file. Files added, removed or cancelled in the middle of a batch need no extra bookkeeping.
 
@@ -273,9 +273,9 @@ The time is dominated by *decoding* 240 fps 4K, not by encoding. On a centre cro
 
 ```bash
 swift test                                    # everything
-swift test --filter SqueezeCoreTests          # fast, pure unit tests
-swift test --filter SqueezeUITests            # the app's view model, with fakes
-swift test --filter SqueezeIntegrationTests   # real encodes
+swift test --filter KomprCoreTests          # fast, pure unit tests
+swift test --filter KomprUITests            # the app's view model, with fakes
+swift test --filter KomprIntegrationTests   # real encodes
 ```
 
 - **143 tests** written with **Swift Testing**, using parameterised cases wherever the rule is a table.
@@ -302,38 +302,38 @@ swift test --filter SqueezeIntegrationTests   # real encodes
 
 ```text
 Sources/
-├── SqueezeCore/                  # The engine (library, no UI)
+├── KomprCore/                  # The engine (library, no UI)
 │   ├── Domain/                   # Pure logic: presets, planner, bitrate, scaling, naming
 │   ├── Analysis/                 # MediaInspector, MotionAnalyzer
 │   ├── Pipeline/                 # AssetRewriter, writer settings, metadata, output workspace
-│   ├── Errors/                   # SqueezeError and error classification
+│   ├── Errors/                   # KomprError and error classification
 │   └── VideoCompressor.swift     # Public entry point: preview(), replan() and compress()
-├── SqueezeUI/                    # The app's logic and SwiftUI views (testable without the app)
+├── KomprUI/                    # The app's logic and SwiftUI views (testable without the app)
 │   ├── ViewModel/                # CompressionViewModel: analysis, live planning, batch workers
 │   ├── Model/                    # QueueItem, CompressionSettings, batch report and notification text
 │   ├── Services/                 # Protocols for the compressor, thumbnails and settings storage
 │   └── Views/                    # Drop zone, file list, settings inspector, summary bar, menu bar panel
-└── SqueezeCLI/                   # `squeeze` command (swift-argument-parser)
+└── KomprCLI/                   # `kompr` command (swift-argument-parser)
 App/
 ├── project.yml                   # XcodeGen spec: document types, Finder service, signing
-└── Squeeze/                      # @main app, AppDelegate (Open With, service, notifications), menu bar icon
+└── Kompr/                      # @main app, AppDelegate (Open With, service, notifications), menu bar icon
 Tests/
-├── SqueezeCoreTests/             # Unit tests
-├── SqueezeUITests/               # View model tests with fakes
-├── SqueezeCLITests/              # Argument parsing
-└── SqueezeIntegrationTests/      # End-to-end encodes with generated fixtures
+├── KomprCoreTests/             # Unit tests
+├── KomprUITests/               # View model tests with fakes
+├── KomprCLITests/              # Argument parsing
+└── KomprIntegrationTests/      # End-to-end encodes with generated fixtures
 scripts/
 └── make-icon.swift               # Renders the app icon at every size
 ```
 
 ## Roadmap
 
-- [x] `SqueezeCore` engine with unit and integration tests
-- [x] `squeeze` command-line tool
+- [x] `KomprCore` engine with unit and integration tests
+- [x] `kompr` command-line tool
 - [x] SwiftUI app: drag and drop, "Open With", before/after estimate per file
 - [x] Batch queue with limited concurrency and per-item cancellation
 - [x] "Show in Finder" and a notification when a batch finishes
-- [x] Finder action: *Comprimir com Squeeze* (a macOS service)
+- [x] Finder action: *Comprimir com Kompr* (a macOS service)
 - [x] Menu bar icon with a drop zone that opens while dragging, and live progress
 - [x] Automatic compression of new screen recordings, menu bar-only mode, open at login
 - [ ] Signed and notarized release download
@@ -353,4 +353,4 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`fe
 
 ## License
 
-Squeeze is released under the [MIT License](LICENSE).
+Kompr is released under the [MIT License](LICENSE).

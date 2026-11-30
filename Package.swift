@@ -2,44 +2,44 @@
 import PackageDescription
 
 let package = Package(
-    name: "Squeeze",
+    name: "Kompr",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "SqueezeCore", targets: ["SqueezeCore"]),
-        .library(name: "SqueezeUI", targets: ["SqueezeUI"]),
-        .executable(name: "squeeze", targets: ["SqueezeCLI"])
+        .library(name: "KomprCore", targets: ["KomprCore"]),
+        .library(name: "KomprUI", targets: ["KomprUI"]),
+        .executable(name: "kompr", targets: ["KomprCLI"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0")
     ],
     targets: [
-        .target(name: "SqueezeCore"),
+        .target(name: "KomprCore"),
         .target(
-            name: "SqueezeUI",
-            dependencies: ["SqueezeCore"]
+            name: "KomprUI",
+            dependencies: ["KomprCore"]
         ),
         .executableTarget(
-            name: "SqueezeCLI",
+            name: "KomprCLI",
             dependencies: [
-                "SqueezeCore",
+                "KomprCore",
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ]
         ),
         .testTarget(
-            name: "SqueezeCoreTests",
-            dependencies: ["SqueezeCore"]
+            name: "KomprCoreTests",
+            dependencies: ["KomprCore"]
         ),
         .testTarget(
-            name: "SqueezeUITests",
-            dependencies: ["SqueezeUI"]
+            name: "KomprUITests",
+            dependencies: ["KomprUI"]
         ),
         .testTarget(
-            name: "SqueezeCLITests",
-            dependencies: ["SqueezeCLI"]
+            name: "KomprCLITests",
+            dependencies: ["KomprCLI"]
         ),
         .testTarget(
-            name: "SqueezeIntegrationTests",
-            dependencies: ["SqueezeCore"]
+            name: "KomprIntegrationTests",
+            dependencies: ["KomprCore"]
         )
     ]
 )
