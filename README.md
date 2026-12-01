@@ -29,7 +29,9 @@ Screen recordings and iPhone videos are huge: a five-minute screen capture can e
 
 It ships as a **native macOS app**, a **command-line tool** (`kompr`) and a **Swift package** (`KomprCore`). All three share the same engine.
 
-<!-- Add a screenshot and a demo GIF of the app here. -->
+<p align="center">
+  <img src="docs/demo.gif" width="800" alt="Dragging a 71.9 MB video to the Kompr menu bar icon: a drop zone slides out, the icon shows the progress, and the panel lists the result, 14.0 MB (−81%).">
+</p>
 
 ## Features
 
